@@ -1,0 +1,44 @@
+weights:
+  HIGH: 3
+  MEDIUM: 2
+  LOW: 1
+
+rules:
+  - id: missing_termination
+    description: "Termination/return of materials must be present."
+    must_contain_any:
+      - "(?i)return"
+      - "(?i)destroy"
+      - "(?i)termination"
+    severity: HIGH
+    why: "Without termination/return, confidential data may persist indefinitely."
+
+  - id: governing_law_missing
+    description: "Governing law clause should exist."
+    must_contain_any:
+      - "(?i)governing law"
+      - "(?i)laws of"
+    severity: HIGH
+    why: "Choice of law reduces uncertainty in enforcement."
+
+  - id: unlimited_confidentiality
+    description: "Confidentiality should not be perpetual in many jurisdictions."
+    forbid_patterns:
+      - "(?i)perpetual|in perpetuity"
+    severity: MEDIUM
+    why: "Overly long obligations can be unenforceable; use a reasonable term."
+
+  - id: unilateral_obligation
+    description: "Obligations should be bilateral for mutual NDAs."
+    require_symmetry_keywords:
+      - ["disclosing party", "receiving party"]
+    severity: MEDIUM
+    why: "If only one party is bound, risk is asymmetric."
+
+  - id: no_injunctive_relief
+    description: "Remedies should include injunctive relief."
+    must_contain_any:
+      - "(?i)injunctive"
+      - "(?i)equitable relief"
+    severity: LOW
+    why: "Enables fast relief for disclosure breaches."
